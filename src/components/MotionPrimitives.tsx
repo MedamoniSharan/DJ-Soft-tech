@@ -1,0 +1,172 @@
+import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from 'react';
+import {
+  animate,
+  motion,
+  useInView,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
+
+/**
+ * Top scroll-progress indicator powered by Framer Motion useScroll + useSpring
+ */
+export function ScrollProgressBar() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  return (
+    <motion.div
+      style={{ scaleX }}
+      className="fixed top-0 right-0 left-0 z-[60] h-1 origin-left bg-gradient-to-r from-blue-700 via-blue-500 to-orange-500"
+    />
+  );
+}
+
+/**
+ * React Bits-style BlurText word reveal
+ */
+export function BlurText({
+  text,
+  className = '',
+  delay = 0,
+}: {
+  text: string;
+  className?: string;
+  delay?: number;
+}) {
+  const words = text.split(' ');
+  return (
+    <span className={className}>
+      {words.map((word, idx) => (
+        <motion.span
+          key={`${word}-${idx}`}
+          initial={{ opacity: 0, filter: 'blur(8px)', y: 12 }}
+          animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+          transition={{
+            duration: 0.45,
+            delay: delay + idx * 0.05,
+            ease: [0.16, 1, 0.3, 1],
+          }}
+          className="mr-[0.26em] inline-block"
+        >
+          {word}
+        </motion.span>
+      ))}
+    </span>
+  );
+}
+
+/**
+ * Scroll-linked parallax container using useScroll + useTransform
+ */
+export function ParallaxFrame({
+  children,
+  className = '',
+  yOffset = 40,
+}: {
+  children: ReactNode;
+  className?: string;
+  yOffset?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  });
+
+  const y = useTransform(scrollYProgress, [0, 1], [yOffset, -yOffset]);
+  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.97, 1, 0.99]);
+
+  return (
+    <div ref={ref} className={className}>
+      <motion.div style={{ y, scale }}>{children}</motion.div>
+    </div>
+  );
+}
+
+/**
+ * React Bits-style SpotlightCard with cursor-tracking radial glow
+ */
+export function SpotlightCard({
+  children,
+  className = '',
+  spotlightColor = 'rgba(37, 99, 235, 0.14)',
+}: {
+  children: ReactNode;
+  className?: string;
+  spotlightColor?: string;
+}) {
+  const divRef = useRef<HTMLDivElement>(null);
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [opacity, setOpacity] = useState(0);
+
+  function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
+    if (!divRef.current) return;
+    const rect = divRef.current.getBoundingClientRect();
+    setPosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+  }
+
+  return (
+    <div
+      ref={divRef}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setOpacity(1)}
+      onMouseLeave={() => setOpacity(0)}
+      className={`relative overflow-hidden ${className}`}
+    >
+      <div
+        className="pointer-events-none absolute -inset-px transition-opacity duration-300"
+        style={{
+          opacity,
+          background: `radial-gradient(420px circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 60%)`,
+        }}
+      />
+      <div className="relative z-10">{children}</div>
+    </div>
+  );
+}
+
+/**
+ * Smooth count-up / slot reveal that triggers cleanly on both scroll-down and scroll-up
+ */
+export function AnimatedCounter({
+  to,
+  prefix = '',
+  suffix = '',
+  duration = 0.9,
+}: {
+  to: number;
+  prefix?: string;
+  suffix?: string;
+  duration?: number;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: false, amount: 0.4 });
+  const [display, setDisplay] = useState(0);
+
+  useEffect(() => {
+    if (!isInView) {
+      setDisplay(0);
+      return;
+    }
+    const controls = animate(0, to, {
+      duration,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (latest) => setDisplay(Math.round(latest)),
+    });
+    return () => controls.stop();
+  }, [isInView, to, duration]);
+
+  return (
+    <span ref={ref}>
+      {prefix}
+      {display}
+      {suffix}
+    </span>
+  );
+}
