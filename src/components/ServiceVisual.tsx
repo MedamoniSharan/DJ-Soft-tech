@@ -4,14 +4,10 @@ import {
   Cpu,
   Users,
   Cloud,
-  ShieldCheck,
-  Smartphone,
   Activity,
   Database,
-  Lock,
   Workflow,
   BarChart3,
-  BellRing,
 } from 'lucide-react';
 
 /**
@@ -112,48 +108,24 @@ export function ServiceVisual({ moduleId }: { moduleId: string }) {
 
     case 'security':
       return (
-        <div className="flex flex-col gap-3 rounded-2xl border border-blue-400/20 bg-gradient-to-br from-blue-950/90 to-slate-900/90 p-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-600/30 text-blue-300 ring-1 ring-blue-400/40">
-              <ShieldCheck className="h-8 w-8" />
-            </div>
-            <div>
-              <div className="text-base font-semibold text-white">
-                Zero-Trust Enterprise Perimeter
-              </div>
-              <div className="mt-0.5 text-sm text-slate-300">
-                OAuth 2.0, MFA, RBAC &amp; AES-256 Encryption
-              </div>
-            </div>
-          </div>
-          <div className="inline-flex items-center gap-2 rounded-full bg-blue-500/20 px-3.5 py-1.5 font-mono text-xs font-semibold text-blue-200">
-            <Lock className="h-4 w-4" />
-            <span>SOC 2 Ready</span>
-          </div>
+        <div className="overflow-hidden rounded-2xl border border-blue-400/25 bg-white/5">
+          <img
+            src="/images/phase-security.jpg"
+            alt="Security & QA Operations Dashboard"
+            className="aspect-[16/9] w-full object-cover"
+          />
         </div>
       );
 
     case 'mobile':
     default:
       return (
-        <div className="flex flex-col gap-3 rounded-2xl border border-blue-400/20 bg-gradient-to-br from-blue-950/90 to-slate-900/90 p-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-600/30 text-blue-300 ring-1 ring-blue-400/40">
-              <Smartphone className="h-8 w-8" />
-            </div>
-            <div>
-              <div className="text-base font-semibold text-white">
-                iOS &amp; Android Executive Suite
-              </div>
-              <div className="mt-0.5 text-sm text-slate-300">
-                Employee, Management &amp; Customer Portals
-              </div>
-            </div>
-          </div>
-          <div className="inline-flex items-center gap-2 rounded-full bg-orange-500/20 px-3.5 py-1.5 font-mono text-xs font-semibold text-orange-300">
-            <BellRing className="h-4 w-4" />
-            <span>Live Push Alerts</span>
-          </div>
+        <div className="overflow-hidden rounded-2xl border border-blue-400/25 bg-white/5">
+          <img
+            src="/images/phase-mobile.jpg"
+            alt="iOS & Android Executive & Employee Mobile Suite"
+            className="aspect-[16/9] w-full object-cover"
+          />
         </div>
       );
   }

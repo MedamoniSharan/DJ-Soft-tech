@@ -30,10 +30,10 @@ const PHASE_ICONS = [
 const PHASE_IMAGES = [
   {
     src: '/images/office-hq.jpg',
-    caption: 'Discovery, Architecture & Design — Hyderabad Delivery Center',
+    caption: 'Discovery, Feasibility & Strategy — Hyderabad Delivery Center',
   },
   {
-    src: '/images/office-hq.jpg',
+    src: '/images/hero-platform.jpg',
     caption: 'System Blueprint & UI/UX Architecture',
   },
   {
@@ -49,16 +49,16 @@ const PHASE_IMAGES = [
     caption: 'AWS / Azure Cloud & Third-Party API Mesh',
   },
   {
-    src: '/images/team-workspace.jpg',
-    caption: 'iOS & Android Engineering Squads',
+    src: '/images/phase-mobile.jpg',
+    caption: 'iOS & Android Executive & Employee Mobile Suite',
+  },
+  {
+    src: '/images/phase-security.jpg',
+    caption: 'SOC 2 Readiness, RBAC & Automated Playwright/Jest QA',
   },
   {
     src: '/images/team-workspace.jpg',
-    caption: 'Security Audits, SOC 2 & Automated QA',
-  },
-  {
-    src: '/images/team-workspace.jpg',
-    caption: 'US Customer Pilot & Staging Rollout',
+    caption: 'US Customer Pilot & Engineering Rollout',
   },
   {
     src: '/images/office-hq.jpg',
@@ -295,42 +295,42 @@ export function TechAndTimeline() {
                 </div>
 
                 {/* Side-by-Side Images Strip */}
-                <div className="mt-4 grid grid-cols-3 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setActivePhaseIdx(0)}
-                    className={`overflow-hidden rounded-xl border-2 text-left transition-all ${
-                      activePhaseIdx <= 1 || activePhaseIdx === 8
-                        ? 'border-blue-700 ring-2 ring-blue-700/20'
-                        : 'border-slate-200 opacity-80 hover:opacity-100'
-                    }`}
-                  >
-                    <img
-                      src="/images/office-hq.jpg"
-                      alt="Hyderabad Delivery Center"
-                      className="aspect-[4/3] w-full object-cover"
-                    />
-                    <div className="bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-800">
-                      Delivery HQ
-                    </div>
-                  </button>
-
+                <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                   <button
                     type="button"
                     onClick={() => setActivePhaseIdx(3)}
                     className={`overflow-hidden rounded-xl border-2 text-left transition-all ${
-                      activePhaseIdx >= 2 && activePhaseIdx <= 4
+                      activePhaseIdx >= 1 && activePhaseIdx <= 4
                         ? 'border-blue-700 ring-2 ring-blue-700/20'
                         : 'border-slate-200 opacity-80 hover:opacity-100'
                     }`}
                   >
                     <img
                       src="/images/hero-platform.jpg"
-                      alt="Enterprise AI Platform"
+                      alt="Enterprise AI & ERP Platform"
                       className="aspect-[4/3] w-full object-cover"
                     />
                     <div className="bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-800">
-                      Platform Core
+                      ERP &amp; AI Core
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setActivePhaseIdx(5)}
+                    className={`overflow-hidden rounded-xl border-2 text-left transition-all ${
+                      activePhaseIdx === 5
+                        ? 'border-blue-700 ring-2 ring-blue-700/20'
+                        : 'border-slate-200 opacity-80 hover:opacity-100'
+                    }`}
+                  >
+                    <img
+                      src="/images/phase-mobile.jpg"
+                      alt="iOS and Android Enterprise Mobile Suite"
+                      className="aspect-[4/3] w-full object-cover"
+                    />
+                    <div className="bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-800">
+                      Mobile Apps
                     </div>
                   </button>
 
@@ -338,18 +338,37 @@ export function TechAndTimeline() {
                     type="button"
                     onClick={() => setActivePhaseIdx(6)}
                     className={`overflow-hidden rounded-xl border-2 text-left transition-all ${
-                      activePhaseIdx >= 5 && activePhaseIdx <= 7
+                      activePhaseIdx === 6
+                        ? 'border-blue-700 ring-2 ring-blue-700/20'
+                        : 'border-slate-200 opacity-80 hover:opacity-100'
+                    }`}
+                  >
+                    <img
+                      src="/images/phase-security.jpg"
+                      alt="Cybersecurity & Automated QA Testing"
+                      className="aspect-[4/3] w-full object-cover"
+                    />
+                    <div className="bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-800">
+                      Security &amp; QA
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setActivePhaseIdx(7)}
+                    className={`overflow-hidden rounded-xl border-2 text-left transition-all ${
+                      activePhaseIdx === 0 || activePhaseIdx >= 7
                         ? 'border-blue-700 ring-2 ring-blue-700/20'
                         : 'border-slate-200 opacity-80 hover:opacity-100'
                     }`}
                   >
                     <img
                       src="/images/team-workspace.jpg"
-                      alt="Engineering Team"
+                      alt="US Pilot & Launch Team"
                       className="aspect-[4/3] w-full object-cover"
                     />
                     <div className="bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-800">
-                      QA &amp; Launch
+                      US Launch
                     </div>
                   </button>
                 </div>
