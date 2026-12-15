@@ -113,36 +113,39 @@ export function CompanyAndContact() {
               </div>
             </motion.div>
 
-            {/* Big Executive Portrait + Highlighted Directors & Company */}
+            {/* Clean Uncropped Executive Portrait + Highlighted Directors & Company */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: 0.08 }}
-              className="flex flex-col justify-between overflow-hidden rounded-3xl border border-blue-200/80 bg-white lg:col-span-6"
+              className="flex flex-col justify-between overflow-hidden rounded-3xl border border-blue-200/80 bg-white p-6 sm:p-7 lg:col-span-6"
             >
-              {/* Large Prominent Director Portrait */}
-              <div className="relative">
-                <img
-                  src="/images/leadership.jpg"
-                  alt="DJ Soft Tech Executive Leadership"
-                  className="h-72 w-full object-cover object-top sm:h-80"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent" />
-                <div className="absolute right-6 bottom-5 left-6">
-                  <span className="inline-flex items-center rounded-full bg-blue-600 px-3.5 py-1 font-mono text-xs font-bold tracking-wider text-white uppercase">
+              <div className="grid items-center gap-6 sm:grid-cols-12">
+                {/* Full Uncropped Portrait — zero text overlapping face */}
+                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 sm:col-span-5">
+                  <img
+                    src="/images/leadership.jpg"
+                    alt="DJ Soft Tech Executive Leadership"
+                    className="aspect-[3/4] w-full object-cover object-top"
+                  />
+                </div>
+
+                <div className="sm:col-span-7">
+                  <span className="inline-flex items-center rounded-full bg-blue-700 px-3.5 py-1 font-mono text-xs font-bold tracking-wider text-white uppercase">
                     {COMPANY_INFO.name}
                   </span>
-                  <h3 className="mt-2.5 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                  <h3 className="mt-3 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
                     Board of Directors &amp; Subscribers
                   </h3>
-                  <p className="mt-1 text-sm font-medium text-slate-200">
-                    Equal governance &amp; international software delivery oversight
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                    Equal governance, statutory compliance, and international software delivery
+                    oversight across India and the United States.
                   </p>
                 </div>
               </div>
 
-              <div className="space-y-3 p-6 sm:p-7">
+              <div className="mt-6 space-y-3">
                 {COMPANY_INFO.directors.map((dir, index) => (
                   <div
                     key={dir.name}
