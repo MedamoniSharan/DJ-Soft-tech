@@ -29,11 +29,11 @@ const PHASE_ICONS = [
 
 const PHASE_IMAGES = [
   {
-    src: '/images/office-hq.jpg',
-    caption: 'Discovery, Feasibility & Strategy — Hyderabad Delivery Center',
+    src: '/images/phase-planning.jpg',
+    caption: 'Discovery, Feasibility & Stakeholder Alignment',
   },
   {
-    src: '/images/hero-platform.jpg',
+    src: '/images/phase-ux.jpg',
     caption: 'System Blueprint & UI/UX Architecture',
   },
   {
@@ -41,11 +41,11 @@ const PHASE_IMAGES = [
     caption: 'Core ERP & Financial Engine Development',
   },
   {
-    src: '/images/hero-platform.jpg',
+    src: '/images/phase-ai.jpg',
     caption: 'Applied AI & CRM Automation Pipeline',
   },
   {
-    src: '/images/hero-platform.jpg',
+    src: '/images/phase-cloud.jpg',
     caption: 'AWS / Azure Cloud & Third-Party API Mesh',
   },
   {
