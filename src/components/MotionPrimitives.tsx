@@ -170,3 +170,39 @@ export function AnimatedCounter({
     </span>
   );
 }
+
+/**
+ * Infinite smooth horizontal marquee with soft edge fade
+ */
+export function Marquee({
+  children,
+  speedSeconds = 30,
+  reverse = false,
+  className = '',
+}: {
+  children: ReactNode;
+  speedSeconds?: number;
+  reverse?: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`group relative flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] ${className}`}
+    >
+      <motion.div
+        animate={{ x: reverse ? ['-50%', '0%'] : ['0%', '-50%'] }}
+        transition={{
+          duration: speedSeconds,
+          repeat: Infinity,
+          ease: 'linear',
+        }}
+        className="flex shrink-0 items-center gap-4 group-hover:[animation-play-state:paused]"
+      >
+        <div className="flex shrink-0 items-center gap-4">{children}</div>
+        <div className="flex shrink-0 items-center gap-4" aria-hidden="true">
+          {children}
+        </div>
+      </motion.div>
+    </div>
+  );
+}

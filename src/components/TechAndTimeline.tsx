@@ -13,7 +13,9 @@ import {
 } from 'lucide-react';
 import { TECH_STACK, TIMELINE_PHASES } from '../data/companyData';
 import { TechLogo } from './TechLogo';
-import { SpotlightCard } from './MotionPrimitives';
+import { Marquee, SpotlightCard } from './MotionPrimitives';
+
+const ALL_TECHS = TECH_STACK.flatMap((group) => group.technologies);
 
 const PHASE_ICONS = [
   Compass,
@@ -102,7 +104,22 @@ export function TechAndTimeline() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
+          {/* Smooth Infinite Tech Logo Marquee */}
+          <div className="mt-10 rounded-2xl border border-blue-100 bg-blue-50/30 py-5">
+            <Marquee speedSeconds={34}>
+              {ALL_TECHS.map((tech) => (
+                <div
+                  key={tech}
+                  className="inline-flex shrink-0 items-center gap-3 rounded-full border border-slate-200/90 bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-2xs"
+                >
+                  <TechLogo name={tech} className="h-6 w-6 shrink-0" />
+                  <span>{tech}</span>
+                </div>
+              ))}
+            </Marquee>
+          </div>
+
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
             {TECH_STACK.map((item, idx) => (
               <motion.div
                 key={item.area}
