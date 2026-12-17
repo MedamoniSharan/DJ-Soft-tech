@@ -265,3 +265,18 @@ export const SUPPORT_SERVICES = [
   'Dedicated enterprise customer support',
   'Scheduled software upgrades under SLA',
 ];
+
+export const DELIVERABLES = [
+  'Enterprise ERP software',
+  'AI-powered management platform',
+  'CRM application',
+  'Android and iOS applications',
+  'Cloud infrastructure',
+  'Cybersecurity implementation',
+  'API integration framework',
+  'Analytics and reporting dashboard',
+  'Technical documentation',
+  'User and administrator manuals',
+  'Deployment and training',
+  'Warranty and post-launch support',
+];

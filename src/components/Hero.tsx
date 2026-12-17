@@ -52,10 +52,18 @@ const METRICS = [
 export function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-white/10 bg-[#050914] pt-14 pb-20 lg:pt-20 lg:pb-28">
-      {/* Linear / Raycast Ambient Mesh Glows */}
+      {/* Linear / Raycast Ambient Mesh Glows & Sweeping Spotlight Beam */}
       <div className="bg-subtle-grid pointer-events-none absolute inset-0 opacity-30 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]" />
-      <div className="pointer-events-none absolute -top-24 left-1/4 h-[28rem] w-[36rem] rounded-full bg-blue-600/20 blur-[120px]" />
-      <div className="pointer-events-none absolute top-28 right-1/5 h-[22rem] w-[28rem] rounded-full bg-orange-500/12 blur-[120px]" />
+      <motion.div
+        animate={{ opacity: [0.45, 0.75, 0.45], scale: [1, 1.06, 1] }}
+        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute -top-24 left-1/4 h-[28rem] w-[36rem] rounded-full bg-blue-600/20 blur-[120px]"
+      />
+      <motion.div
+        animate={{ opacity: [0.35, 0.6, 0.35], scale: [1, 1.08, 1] }}
+        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+        className="pointer-events-none absolute top-28 right-1/5 h-[22rem] w-[28rem] rounded-full bg-orange-500/15 blur-[120px]"
+      />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         {/* Editorial Header with BlurText Reveal */}

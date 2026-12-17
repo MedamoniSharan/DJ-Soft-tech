@@ -10,7 +10,7 @@ import {
   Check,
   ArrowRight,
 } from 'lucide-react';
-import { PLATFORM_MODULES, OBJECTIVES } from '../data/companyData';
+import { PLATFORM_MODULES, OBJECTIVES, DELIVERABLES } from '../data/companyData';
 import { ServiceVisual } from './ServiceVisual';
 import { SpotlightCard } from './MotionPrimitives';
 
@@ -197,6 +197,31 @@ export function PlatformModules() {
                   </span>
                   <p className="mt-2 text-base leading-relaxed font-medium text-slate-100">{obj}</p>
                 </SpotlightCard>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* 12 Project Deliverables Bento Strip */}
+        <div className="mt-8 rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
+          <div className="flex flex-col justify-between gap-2 border-b border-white/10 pb-4 sm:flex-row sm:items-center">
+            <h3 className="text-xl font-bold text-white">Key Project Deliverables</h3>
+            <span className="font-mono text-sm text-orange-400">12 Production Artifacts</span>
+          </div>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            {DELIVERABLES.map((item, idx) => (
+              <motion.div
+                key={item}
+                initial={{ opacity: 0, scale: 0.94 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.35, delay: idx * 0.04 }}
+                className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-blue-400/50 hover:bg-white/[0.08]"
+              >
+                <span className="font-mono text-xs font-bold text-blue-400">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <span>{item}</span>
               </motion.div>
             ))}
           </div>
