@@ -100,7 +100,13 @@ export function FinancialsAndTeam() {
         {/* Two Glassmorphic Apple-Style Graphs Side-by-Side */}
         <div className="mt-12 grid gap-6 lg:grid-cols-12">
           {/* Graph 1: Segmented Donut Ring */}
-          <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-xl sm:p-8 lg:col-span-6">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-xl sm:p-8 lg:col-span-6"
+          >
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-xl font-bold tracking-tight text-white">
@@ -210,10 +216,16 @@ export function FinancialsAndTeam() {
                 })}
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Graph 2: Cumulative Payment Milestone Curve */}
-          <div className="flex flex-col justify-between rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-xl sm:p-8 lg:col-span-6">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col justify-between rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-xl sm:p-8 lg:col-span-6"
+          >
             <div>
               <div className="flex items-center justify-between">
                 <div>
@@ -361,7 +373,7 @@ export function FinancialsAndTeam() {
                 </button>
               ))}
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* Clean Bottom Bento Row: Team Capacity + 12-Month Support */}

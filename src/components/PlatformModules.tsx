@@ -55,10 +55,18 @@ export function PlatformModules() {
               const Icon = MODULE_ICONS[mod.id] ?? Layers;
               const isActive = mod.id === activeId;
               return (
-                <button
+                <motion.button
                   key={mod.id}
                   type="button"
                   onClick={() => setActiveId(mod.id)}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: idx * 0.08,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
                   className={`group relative flex items-center justify-between rounded-2xl border px-5 py-4 text-left backdrop-blur-md transition-all ${
                     isActive
                       ? 'border-blue-500/60 bg-gradient-to-r from-blue-600/20 to-indigo-600/10 text-white shadow-lg shadow-blue-950/50'
@@ -94,7 +102,7 @@ export function PlatformModules() {
                         : '-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-70'
                     }`}
                   />
-                </button>
+                </motion.button>
               );
             })}
           </div>
@@ -169,16 +177,27 @@ export function PlatformModules() {
           </div>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {OBJECTIVES.map((obj, idx) => (
-              <SpotlightCard
+              <motion.div
                 key={obj}
-                spotlightColor="rgba(59, 130, 246, 0.18)"
-                className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-colors hover:border-blue-500/40"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.45,
+                  delay: idx * 0.07,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
               >
-                <span className="font-mono text-sm font-bold text-orange-400">
-                  0{idx + 1}
-                </span>
-                <p className="mt-2 text-base leading-relaxed font-medium text-slate-100">{obj}</p>
-              </SpotlightCard>
+                <SpotlightCard
+                  spotlightColor="rgba(59, 130, 246, 0.18)"
+                  className="h-full rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-colors hover:border-blue-500/40"
+                >
+                  <span className="font-mono text-sm font-bold text-orange-400">
+                    0{idx + 1}
+                  </span>
+                  <p className="mt-2 text-base leading-relaxed font-medium text-slate-100">{obj}</p>
+                </SpotlightCard>
+              </motion.div>
             ))}
           </div>
         </div>

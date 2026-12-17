@@ -128,10 +128,14 @@ export function TechAndTimeline() {
             {TECH_STACK.map((item, idx) => (
               <motion.div
                 key={item.area}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.35, delay: idx * 0.03 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.45,
+                  delay: idx * 0.06,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
               >
                 <SpotlightCard
                   spotlightColor="rgba(59, 130, 246, 0.16)"
@@ -210,10 +214,14 @@ export function TechAndTimeline() {
                   return (
                     <motion.div
                       key={phase.phase}
-                      initial={{ opacity: 0, x: -12 }}
+                      initial={{ opacity: 0, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true, margin: '-40px' }}
-                      transition={{ duration: 0.35, delay: idx * 0.03 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{
+                        duration: 0.45,
+                        delay: idx * 0.07,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
                       className="relative"
                     >
                       {/* Step Node on the Path */}

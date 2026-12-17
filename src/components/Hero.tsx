@@ -139,30 +139,41 @@ export function Hero() {
           </div>
         </ParallaxFrame>
 
-        {/* Credibility & Metrics Strip with Glassmorphic Spotlight Cards */}
+        {/* Credibility & Metrics Strip with One-by-One Scroll Reveal */}
         <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {METRICS.map((item, idx) => (
-            <SpotlightCard
+            <motion.div
               key={item.id}
-              spotlightColor={
-                idx % 2 === 0 ? 'rgba(59, 130, 246, 0.2)' : 'rgba(249, 115, 22, 0.16)'
-              }
-              className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md transition-colors hover:border-white/25"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{
+                duration: 0.5,
+                delay: idx * 0.1,
+                ease: [0.16, 1, 0.3, 1],
+              }}
             >
-              <div
-                className={`font-mono text-3xl font-bold tracking-tight tabular-nums sm:text-4xl ${
-                  idx % 2 === 0 ? 'text-blue-400' : 'text-orange-400'
-                }`}
+              <SpotlightCard
+                spotlightColor={
+                  idx % 2 === 0 ? 'rgba(59, 130, 246, 0.2)' : 'rgba(249, 115, 22, 0.16)'
+                }
+                className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md transition-colors hover:border-white/25"
               >
-                {item.render()}
-              </div>
-              <div className="mt-2 text-sm font-semibold text-white sm:text-base">
-                {item.label}
-              </div>
-              <div className="mt-0.5 text-xs font-medium text-slate-400 sm:text-sm">
-                {item.sub}
-              </div>
-            </SpotlightCard>
+                <div
+                  className={`font-mono text-3xl font-bold tracking-tight tabular-nums sm:text-4xl ${
+                    idx % 2 === 0 ? 'text-blue-400' : 'text-orange-400'
+                  }`}
+                >
+                  {item.render()}
+                </div>
+                <div className="mt-2 text-sm font-semibold text-white sm:text-base">
+                  {item.label}
+                </div>
+                <div className="mt-0.5 text-xs font-medium text-slate-400 sm:text-sm">
+                  {item.sub}
+                </div>
+              </SpotlightCard>
+            </motion.div>
           ))}
         </div>
 

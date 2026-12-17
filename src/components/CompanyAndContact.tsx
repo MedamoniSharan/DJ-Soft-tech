@@ -149,8 +149,16 @@ export function CompanyAndContact() {
 
               <div className="mt-6 space-y-3">
                 {COMPANY_INFO.directors.map((dir, index) => (
-                  <div
+                  <motion.div
                     key={dir.name}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{
+                      duration: 0.45,
+                      delay: index * 0.1,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
                     className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 transition-colors hover:border-blue-400/50 hover:bg-white/[0.07]"
                   >
                     <div className="flex items-center gap-4">
@@ -174,7 +182,7 @@ export function CompanyAndContact() {
                         {dir.shares} shares
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </motion.div>
