@@ -110,15 +110,31 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* Glassmorphic Parallax Product Showcase Frame */}
+        {/* Glassmorphic Parallax Product Showcase Frame with Gradient Hairline Border */}
         <ParallaxFrame className="mt-14" yOffset={28}>
-          <div className="relative rounded-3xl border border-white/15 bg-gradient-to-b from-white/[0.08] to-white/[0.02] p-3 shadow-2xl shadow-blue-950/60 backdrop-blur-xl sm:p-5">
-            <div className="overflow-hidden rounded-2xl border border-white/15 bg-white">
-              <img
-                src="/images/hero-platform.jpg"
-                alt="DJ Soft Tech Enterprise AI and ERP Management Platform Interface"
-                className="w-full object-cover"
-              />
+          <div className="rounded-3xl bg-gradient-to-b from-blue-400/35 via-white/15 to-orange-400/20 p-[1px] shadow-2xl shadow-blue-950/60">
+            <div className="relative rounded-[23px] bg-[#091126]/90 p-3 backdrop-blur-2xl sm:p-5">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
+                <div className="flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+                  <span className="ml-2 font-mono text-xs font-medium text-slate-400">
+                    djsofttech.enterprise / ai-command-center
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  99.99% Cloud SLA
+                </span>
+              </div>
+              <div className="overflow-hidden rounded-2xl border border-white/15 bg-white">
+                <img
+                  src="/images/hero-platform.jpg"
+                  alt="DJ Soft Tech Enterprise AI and ERP Management Platform Interface"
+                  className="w-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </ParallaxFrame>
