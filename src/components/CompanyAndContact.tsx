@@ -17,10 +17,10 @@ export function CompanyAndContact() {
       <section id="company" className="border-b border-slate-200 bg-slate-50/60 py-20 lg:py-28">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
-            <span className="font-mono text-sm font-semibold tracking-wider text-blue-700 uppercase">
+            <span className="font-mono text-sm font-semibold tracking-wider text-orange-600 uppercase">
               05 / Corporate Governance
             </span>
-            <h2 className="mt-2 text-4xl font-bold tracking-[-0.02em] text-slate-950 sm:text-5xl">
+            <h2 className="mt-2 text-4xl font-bold tracking-[-0.02em] text-[#041B4E] sm:text-5xl">
               Leadership &amp; Engineering Presence
             </h2>
             <p className="mt-4 text-lg text-slate-600">
@@ -180,20 +180,20 @@ export function CompanyAndContact() {
         </div>
       </section>
 
-      {/* Contact & Proposal Request — Dark Navy Lead Capture */}
-      <section id="contact" className="bg-[#060E24] py-20 text-white lg:py-28">
+      {/* Contact & Proposal Request — Deep Navy Lead Capture */}
+      <section id="contact" className="bg-[#04173D] py-20 text-white lg:py-28">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid gap-10 rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-10 lg:grid-cols-12">
             <div className="flex flex-col justify-between lg:col-span-5">
               <div>
                 <div className="mb-6 inline-block rounded-2xl bg-white p-2.5 shadow-sm">
                   <img
-                    src="/images/logo-primary.jpg"
+                    src="/images/logo-badge.jpg"
                     alt="DJ Soft Tech Private Limited"
-                    className="h-16 w-auto rounded-lg object-contain"
+                    className="h-20 w-auto rounded-lg object-contain"
                   />
                 </div>
-                <span className="block font-mono text-sm font-semibold tracking-wider text-blue-400 uppercase">
+                <span className="block font-mono text-sm font-semibold tracking-wider text-orange-400 uppercase">
                   06 / Engage With Us
                 </span>
                 <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl">
@@ -309,7 +309,7 @@ export function CompanyAndContact() {
 
                     <button
                       type="submit"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-blue-700 px-6 py-4 text-base font-semibold text-white shadow-xs transition-colors hover:bg-blue-800"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-orange-600 px-6 py-4 text-base font-semibold text-white shadow-xs transition-colors hover:bg-orange-700"
                     >
                       Submit Proposal Inquiry
                       <ArrowRight className="h-5 w-5" />
@@ -327,15 +327,15 @@ export function CompanyAndContact() {
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
           <div className="flex items-center gap-5">
             <img
-              src="/images/logo-primary.jpg"
+              src="/images/logo-badge.jpg"
               alt="DJ Soft Tech Private Limited"
               className="h-20 w-auto rounded-lg object-contain sm:h-24"
             />
             <div>
-              <div className="text-base font-bold text-slate-950 sm:text-lg">
+              <div className="text-base font-bold text-[#041B4E] sm:text-lg">
                 {COMPANY_INFO.name}
               </div>
-              <div className="mt-0.5 text-sm font-medium text-slate-500">
+              <div className="mt-0.5 text-sm font-semibold text-orange-600">
                 {COMPANY_INFO.tagline}
               </div>
             </div>

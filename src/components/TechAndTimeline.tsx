@@ -88,10 +88,10 @@ export function TechAndTimeline() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <span className="font-mono text-sm font-semibold tracking-wider text-blue-700 uppercase">
+              <span className="font-mono text-sm font-semibold tracking-wider text-orange-600 uppercase">
                 02 / Technology Architecture
               </span>
-              <h2 className="mt-2 text-4xl font-bold tracking-[-0.02em] text-slate-950 sm:text-5xl">
+              <h2 className="mt-2 text-4xl font-bold tracking-[-0.02em] text-[#041B4E] sm:text-5xl">
                 Modern, production-grade stack.
               </h2>
               <p className="mt-4 text-lg text-slate-600">
@@ -161,10 +161,10 @@ export function TechAndTimeline() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <span className="font-mono text-sm font-semibold tracking-wider text-blue-700 uppercase">
+              <span className="font-mono text-sm font-semibold tracking-wider text-orange-600 uppercase">
                 03 / Delivery Schedule
               </span>
-              <h2 className="mt-2 text-4xl font-bold tracking-[-0.02em] text-slate-950 sm:text-5xl">
+              <h2 className="mt-2 text-4xl font-bold tracking-[-0.02em] text-[#041B4E] sm:text-5xl">
                 12-Month Implementation Path
               </h2>
               <p className="mt-4 text-lg text-slate-600">
@@ -209,8 +209,8 @@ export function TechAndTimeline() {
                         aria-label={`Select ${phase.phase}`}
                         className={`absolute top-6 -left-10 flex h-8 w-8 items-center justify-center rounded-full border-2 font-mono text-xs font-bold transition-all sm:-left-12 sm:h-10 sm:w-10 sm:text-sm ${
                           isActive
-                            ? 'scale-110 border-blue-700 bg-blue-700 text-white shadow-md shadow-blue-700/30'
-                            : 'border-blue-300 bg-white text-blue-800 hover:border-blue-600'
+                            ? 'scale-110 border-orange-600 bg-orange-600 text-white shadow-md shadow-orange-600/30'
+                            : 'border-[#063B9E] bg-white text-[#062B7A] hover:border-orange-500'
                         }`}
                       >
                         {idx + 1}
