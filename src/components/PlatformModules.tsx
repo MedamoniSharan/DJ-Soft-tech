@@ -30,18 +30,18 @@ export function PlatformModules() {
   const ActiveIcon = MODULE_ICONS[activeModule.id] ?? Layers;
 
   return (
-    <section id="platform" className="bg-[#04173D] py-20 text-white lg:py-28">
+    <section id="platform" className="bg-[#070D1D] py-20 text-white lg:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <span className="font-mono text-sm font-semibold tracking-wider text-orange-400 uppercase">
+            <span className="font-mono text-sm font-semibold tracking-wider text-blue-400 uppercase">
               01 / Platform Services
             </span>
             <h2 className="mt-3 text-4xl font-bold tracking-[-0.02em] text-white sm:text-5xl">
               Six integrated modules built for scale.
             </h2>
           </div>
-          <p className="max-w-md text-base leading-relaxed text-slate-300">
+          <p className="max-w-md text-base leading-relaxed text-slate-400">
             A unified digital environment for financial operations, AI automation, customer
             pipelines, and executive intelligence.
           </p>
@@ -60,14 +60,14 @@ export function PlatformModules() {
                   onClick={() => setActiveId(mod.id)}
                   className={`group relative flex items-center justify-between rounded-2xl border px-5 py-4 text-left transition-all ${
                     isActive
-                      ? 'border-orange-500/80 bg-[#082661] text-white shadow-lg shadow-blue-950/50'
-                      : 'border-white/10 bg-white/[0.03] text-slate-300 hover:border-blue-400/40 hover:bg-white/[0.06] hover:text-white'
+                      ? 'border-blue-500/60 bg-white/[0.08] text-white shadow-lg shadow-black/25'
+                      : 'border-white/10 bg-white/[0.02] text-slate-400 hover:border-white/20 hover:bg-white/[0.05] hover:text-white'
                   }`}
                 >
                   <div className="flex items-center gap-4">
                     <span
                       className={`font-mono text-sm font-bold ${
-                        isActive ? 'text-orange-400' : 'text-slate-500'
+                        isActive ? 'text-blue-400' : 'text-slate-600'
                       }`}
                     >
                       0{idx + 1}
@@ -75,8 +75,8 @@ export function PlatformModules() {
                     <div
                       className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border transition-transform group-hover:scale-105 ${
                         isActive
-                          ? 'border-orange-400/50 bg-orange-500/20 text-orange-300'
-                          : 'border-white/15 bg-white/5 text-blue-300'
+                          ? 'border-blue-400/40 bg-blue-500/20 text-blue-300'
+                          : 'border-white/10 bg-white/[0.04] text-slate-400'
                       }`}
                     >
                       <Icon className="h-7 w-7" />

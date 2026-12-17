@@ -14,7 +14,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-blue-100 bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
       <div className="mx-auto flex h-24 max-w-6xl items-center justify-between px-4 sm:px-6">
         <a href="#" className="flex items-center gap-4 focus:outline-none">
           <img
@@ -23,10 +23,10 @@ export function Navbar() {
             className="h-16 w-auto rounded-lg object-contain sm:h-18"
           />
           <div className="hidden sm:block">
-            <span className="block text-lg font-bold tracking-tight text-[#041B4E]">
+            <span className="block text-lg font-bold tracking-tight text-slate-950">
               DJ SOFT TECH
             </span>
-            <span className="block text-xs font-bold tracking-widest text-orange-600 uppercase">
+            <span className="block text-xs font-semibold tracking-widest text-slate-500 uppercase">
               Private Limited
             </span>
           </div>
@@ -37,7 +37,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-base font-medium text-slate-700 transition-colors hover:text-[#063B9E]"
+              className="text-base font-medium text-slate-600 transition-colors hover:text-slate-950"
             >
               {link.label}
             </a>
@@ -47,10 +47,10 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <a
             href="#contact"
-            className="group hidden items-center gap-2.5 rounded-full bg-[#062B7A] py-2.5 pr-2.5 pl-5 text-sm font-semibold text-white transition-all hover:bg-[#041B4E] sm:inline-flex"
+            className="group hidden items-center gap-2.5 rounded-full bg-slate-950 py-2.5 pr-2.5 pl-5 text-sm font-semibold text-white transition-all hover:bg-[#0F3D91] sm:inline-flex"
           >
             <span>Let&apos;s Talk</span>
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-orange-500 text-white transition-transform group-hover:rotate-45">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-slate-950 transition-transform group-hover:rotate-45">
               <ArrowUpRight className="h-4 w-4" />
             </span>
           </a>

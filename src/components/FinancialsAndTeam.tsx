@@ -9,17 +9,17 @@ import {
 } from '../data/companyData';
 
 const RING_COLORS = [
-  '#041B4E', // Deep Navy (8.00)
-  '#0056D2', // Royal Blue (6.00)
-  '#F97316', // Signal Orange (4.50)
-  '#0284C7', // Sky Blue (4.00)
-  '#EA580C', // Burnt Orange (3.50)
-  '#1D4ED8', // Cobalt Blue (3.00)
-  '#FB923C', // Warm Orange (2.50)
-  '#0369A1', // Ocean Blue (2.50)
-  '#F59E0B', // Amber Orange (2.40)
-  '#2563EB', // Bright Blue (2.00)
-  '#94A3B8', // Slate (1.60)
+  '#07183E', // Deep Obsidian Navy (8.00)
+  '#0F3D91', // Executive Sapphire (6.00)
+  '#1D4ED8', // Royal Blue (4.50)
+  '#2563EB', // Crisp Blue (4.00)
+  '#3B82F6', // Sky Blue (3.50)
+  '#60A5FA', // Soft Azure (3.00)
+  '#334155', // Charcoal Slate (2.50)
+  '#475569', // Slate (2.50)
+  '#D97706', // Warm Amber Accent (2.40)
+  '#64748B', // Cool Slate (2.00)
+  '#94A3B8', // Light Slate (1.60)
 ];
 
 // Sort descending by budget for clean Apple-style ring hierarchy
@@ -86,10 +86,10 @@ export function FinancialsAndTeam() {
     <section id="financials" className="border-b border-slate-200 bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
-          <span className="font-mono text-sm font-semibold tracking-wider text-orange-600 uppercase">
+          <span className="font-mono text-sm font-semibold tracking-wider text-[#0F3D91] uppercase">
             04 / Financial Architecture
           </span>
-          <h2 className="mt-2 text-4xl font-bold tracking-[-0.02em] text-[#041B4E] sm:text-5xl">
+          <h2 className="mt-2 text-4xl font-bold tracking-[-0.02em] text-slate-950 sm:text-5xl">
             ₹40 Crore Capital &amp; Milestone Plan
           </h2>
           <p className="mt-4 text-lg text-slate-600">
