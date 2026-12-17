@@ -12,17 +12,17 @@
   }
 
   body {
-    background-color: #ffffff;
-    color: #0b1120;
+    background-color: #050914;
+    color: #f8fafc;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 }
 
-/* Subtle architectural dot grid for hero background */
+/* Subtle architectural dot grid for dark midnight hero background */
 .bg-subtle-grid {
-  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 @media (prefers-reduced-motion: reduce) {

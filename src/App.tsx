@@ -8,7 +8,7 @@ import { ScrollProgressBar } from './components/MotionPrimitives';
 
 export function App() {
   return (
-    <div className="min-h-screen bg-white text-slate-950">
+    <div className="min-h-screen bg-[#050914] text-slate-50">
       <ScrollProgressBar />
       <Navbar />
       <main>

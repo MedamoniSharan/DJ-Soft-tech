@@ -14,19 +14,21 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#050914]/80 backdrop-blur-xl">
       <div className="mx-auto flex h-24 max-w-6xl items-center justify-between px-4 sm:px-6">
         <a href="#" className="flex items-center gap-4 focus:outline-none">
-          <img
-            src="/images/logo-badge.jpg"
-            alt="DJ Soft Tech Private Limited"
-            className="h-16 w-auto rounded-lg object-contain sm:h-18"
-          />
+          <div className="rounded-xl bg-white/95 p-1.5 shadow-md shadow-blue-950/40 ring-1 ring-white/20">
+            <img
+              src="/images/logo-badge.jpg"
+              alt="DJ Soft Tech Private Limited"
+              className="h-14 w-auto rounded-lg object-contain sm:h-15"
+            />
+          </div>
           <div className="hidden sm:block">
-            <span className="block text-lg font-bold tracking-tight text-slate-950">
+            <span className="block text-lg font-bold tracking-tight text-white">
               DJ SOFT TECH
             </span>
-            <span className="block text-xs font-semibold tracking-widest text-slate-500 uppercase">
+            <span className="block text-xs font-semibold tracking-widest text-orange-400 uppercase">
               Private Limited
             </span>
           </div>
@@ -37,7 +39,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-base font-medium text-slate-600 transition-colors hover:text-slate-950"
+              className="text-base font-medium text-slate-300 transition-colors hover:text-white"
             >
               {link.label}
             </a>
@@ -47,10 +49,10 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <a
             href="#contact"
-            className="group hidden items-center gap-2.5 rounded-full bg-slate-950 py-2.5 pr-2.5 pl-5 text-sm font-semibold text-white transition-all hover:bg-[#0F3D91] sm:inline-flex"
+            className="group hidden items-center gap-2.5 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 py-2.5 pr-2.5 pl-5 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition-all hover:from-blue-500 hover:to-indigo-500 sm:inline-flex"
           >
             <span>Let&apos;s Talk</span>
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-slate-950 transition-transform group-hover:rotate-45">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-blue-700 transition-transform group-hover:rotate-45">
               <ArrowUpRight className="h-4 w-4" />
             </span>
           </a>
@@ -58,7 +60,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-700 hover:bg-slate-50 md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-slate-200 hover:bg-white/10 md:hidden"
             aria-label="Toggle navigation menu"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -73,7 +75,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-slate-200 bg-white md:hidden"
+            className="overflow-hidden border-t border-white/10 bg-[#070D1D] md:hidden"
           >
             <div className="flex flex-col space-y-1 px-4 py-4">
               {NAV_LINKS.map((link) => (
@@ -81,7 +83,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-800"
+                  className="rounded-xl px-4 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"
                 >
                   {link.label}
                 </a>
@@ -89,7 +91,7 @@ export function Navbar() {
               <a
                 href="#contact"
                 onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-blue-700 px-5 py-3 text-sm font-semibold text-white"
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-3 text-sm font-semibold text-white"
               >
                 Let&apos;s Talk
                 <ArrowUpRight className="h-4 w-4" />

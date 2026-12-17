@@ -84,35 +84,40 @@ export function TechAndTimeline() {
   return (
     <>
       {/* Technology Stack */}
-      <section id="architecture" className="border-b border-slate-200 bg-white py-20 lg:py-28">
+      <section
+        id="architecture"
+        className="relative border-b border-white/10 bg-[#050914] py-20 lg:py-28"
+      >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <span className="font-mono text-sm font-semibold tracking-wider text-[#0F3D91] uppercase">
+              <span className="font-mono text-sm font-semibold tracking-wider text-orange-400 uppercase">
                 02 / Technology Architecture
               </span>
-              <h2 className="mt-2 text-4xl font-bold tracking-[-0.02em] text-slate-950 sm:text-5xl">
+              <h2 className="mt-2 text-4xl font-bold tracking-[-0.02em] text-white sm:text-5xl">
                 Modern, production-grade stack.
               </h2>
-              <p className="mt-4 text-lg text-slate-600">
+              <p className="mt-4 text-lg text-slate-300">
                 Engineered for high availability, strict US security standards, and seamless
                 third-party API integration.
               </p>
             </div>
-            <p className="text-sm font-medium text-slate-500">
+            <p className="text-sm font-medium text-slate-400">
               Final stack tailored to client architecture &amp; compliance requirements.
             </p>
           </div>
 
           {/* Smooth Infinite Tech Logo Marquee */}
-          <div className="mt-10 rounded-2xl border border-blue-100 bg-blue-50/30 py-5">
+          <div className="mt-10 rounded-2xl border border-white/10 bg-white/[0.03] py-5 backdrop-blur-md">
             <Marquee speedSeconds={34}>
               {ALL_TECHS.map((tech) => (
                 <div
                   key={tech}
-                  className="inline-flex shrink-0 items-center gap-3 rounded-full border border-slate-200/90 bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-2xs"
+                  className="inline-flex shrink-0 items-center gap-3 rounded-full border border-white/15 bg-white/[0.06] px-5 py-2.5 text-sm font-semibold text-white"
                 >
-                  <TechLogo name={tech} className="h-6 w-6 shrink-0" />
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white p-1">
+                    <TechLogo name={tech} className="h-5 w-5 shrink-0" />
+                  </span>
                   <span>{tech}</span>
                 </div>
               ))}
@@ -128,12 +133,15 @@ export function TechAndTimeline() {
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.35, delay: idx * 0.03 }}
               >
-                <SpotlightCard className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white p-6 transition-all hover:border-blue-300 sm:flex-row sm:items-center">
+                <SpotlightCard
+                  spotlightColor="rgba(59, 130, 246, 0.16)"
+                  className="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-md transition-all hover:border-blue-400/40 sm:flex-row sm:items-center"
+                >
                   <div className="flex items-center gap-3.5">
-                    <span className="font-mono text-sm font-semibold text-slate-400">
+                    <span className="font-mono text-sm font-semibold text-slate-500">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
-                    <span className="font-mono text-sm font-bold tracking-wider text-blue-800 uppercase">
+                    <span className="font-mono text-sm font-bold tracking-wider text-blue-300 uppercase">
                       {item.area}
                     </span>
                   </div>
@@ -142,9 +150,11 @@ export function TechAndTimeline() {
                     {item.technologies.map((tech) => (
                       <div
                         key={tech}
-                        className="inline-flex items-center gap-3 rounded-full border border-slate-200 bg-slate-50/90 px-4 py-2 text-sm font-semibold text-slate-900 transition-transform hover:scale-[1.03] hover:border-blue-300 hover:bg-white sm:text-base"
+                        className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-2 text-sm font-semibold text-white transition-transform hover:scale-[1.03] hover:border-blue-400/50 sm:text-base"
                       >
-                        <TechLogo name={tech} className="h-7 w-7 shrink-0" />
+                        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white p-1">
+                          <TechLogo name={tech} className="h-5 w-5 shrink-0" />
+                        </span>
                         <span>{tech}</span>
                       </div>
                     ))}
@@ -157,24 +167,28 @@ export function TechAndTimeline() {
       </section>
 
       {/* 12-Month Implementation Roadmap — Connected Path + Side-by-Side Images */}
-      <section id="roadmap" className="border-b border-slate-200 bg-blue-50/35 py-20 lg:py-28">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <section
+        id="roadmap"
+        className="relative border-b border-white/10 bg-[#070C1B] py-20 lg:py-28"
+      >
+        <div className="pointer-events-none absolute top-1/3 left-0 h-96 w-96 rounded-full bg-orange-500/10 blur-[130px]" />
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <span className="font-mono text-sm font-semibold tracking-wider text-[#0F3D91] uppercase">
+              <span className="font-mono text-sm font-semibold tracking-wider text-orange-400 uppercase">
                 03 / Delivery Schedule
               </span>
-              <h2 className="mt-2 text-4xl font-bold tracking-[-0.02em] text-slate-950 sm:text-5xl">
+              <h2 className="mt-2 text-4xl font-bold tracking-[-0.02em] text-white sm:text-5xl">
                 12-Month Implementation Path
               </h2>
-              <p className="mt-4 text-lg text-slate-600">
+              <p className="mt-4 text-lg text-slate-300">
                 Nine connected execution steps from initial feasibility through US pilot
                 deployment and full production handover.
               </p>
             </div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-5 py-2.5 font-mono text-sm font-medium text-slate-700">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-sm font-medium text-slate-200">
               <span>Total Duration:</span>
-              <span className="font-bold text-blue-800">12 Months</span>
+              <span className="font-bold text-orange-400">12 Months</span>
             </div>
           </div>
 
@@ -182,11 +196,11 @@ export function TechAndTimeline() {
             {/* Left 6 Cols: Connected Vertical Step Path */}
             <div ref={pathContainerRef} className="relative pl-10 sm:pl-12 lg:col-span-6">
               {/* Background Track Line */}
-              <div className="absolute top-6 bottom-6 left-4 w-0.5 bg-blue-200/80 sm:left-5" />
-              {/* Scroll-Animated Active Blue Path */}
+              <div className="absolute top-6 bottom-6 left-4 w-0.5 bg-white/15 sm:left-5" />
+              {/* Scroll-Animated Active Blue-to-Orange Path */}
               <motion.div
                 style={{ height: pathHeight }}
-                className="absolute top-6 left-4 w-0.5 origin-top bg-gradient-to-b from-blue-700 via-blue-600 to-orange-500 sm:left-5"
+                className="absolute top-6 left-4 w-0.5 origin-top bg-gradient-to-b from-blue-500 via-sky-400 to-orange-500 sm:left-5"
               />
 
               <div className="space-y-4">
@@ -209,8 +223,8 @@ export function TechAndTimeline() {
                         aria-label={`Select ${phase.phase}`}
                         className={`absolute top-6 -left-10 flex h-8 w-8 items-center justify-center rounded-full border-2 font-mono text-xs font-bold transition-all sm:-left-12 sm:h-10 sm:w-10 sm:text-sm ${
                           isActive
-                            ? 'scale-110 border-[#0F3D91] bg-[#0F3D91] text-white shadow-md shadow-blue-900/25'
-                            : 'border-slate-300 bg-white text-slate-700 hover:border-[#0F3D91]'
+                            ? 'scale-110 border-orange-400 bg-orange-500 text-white shadow-lg shadow-orange-500/40'
+                            : 'border-white/25 bg-[#0B132B] text-slate-300 hover:border-blue-400'
                         }`}
                       >
                         {idx + 1}
@@ -224,10 +238,11 @@ export function TechAndTimeline() {
                         className="w-full text-left"
                       >
                         <SpotlightCard
-                          className={`rounded-2xl border p-5 transition-all ${
+                          spotlightColor="rgba(59, 130, 246, 0.16)"
+                          className={`rounded-2xl border p-5 backdrop-blur-md transition-all ${
                             isActive
-                              ? 'border-blue-600 bg-white shadow-md shadow-blue-950/5'
-                              : 'border-slate-200/90 bg-white/85 hover:border-blue-300 hover:bg-white'
+                              ? 'border-blue-500/60 bg-gradient-to-r from-blue-600/20 to-indigo-600/10 shadow-lg shadow-blue-950/40'
+                              : 'border-white/10 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.06]'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-3">
@@ -235,23 +250,23 @@ export function TechAndTimeline() {
                               <div
                                 className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
                                   isActive
-                                    ? 'border-blue-200 bg-blue-50 text-blue-700'
-                                    : 'border-slate-200 bg-slate-50 text-slate-600'
+                                    ? 'border-blue-400/50 bg-blue-500/20 text-blue-300'
+                                    : 'border-white/10 bg-white/5 text-slate-400'
                                 }`}
                               >
                                 <Icon className="h-5 w-5" />
                               </div>
                               <div>
                                 <div className="flex items-center gap-2">
-                                  <span className="font-mono text-xs font-bold text-blue-700 uppercase">
+                                  <span className="font-mono text-xs font-bold text-blue-300 uppercase">
                                     {phase.phase}
                                   </span>
-                                  <span className="text-slate-300">•</span>
-                                  <span className="font-mono text-xs font-semibold text-orange-600">
+                                  <span className="text-slate-600">•</span>
+                                  <span className="font-mono text-xs font-semibold text-orange-400">
                                     {phase.duration}
                                   </span>
                                 </div>
-                                <h3 className="mt-0.5 text-lg font-bold tracking-tight text-slate-950">
+                                <h3 className="mt-0.5 text-lg font-bold tracking-tight text-white">
                                   {phase.title}
                                 </h3>
                               </div>
@@ -260,8 +275,8 @@ export function TechAndTimeline() {
                             <span
                               className={`shrink-0 rounded-full px-3 py-1 font-mono text-xs font-semibold ${
                                 isActive
-                                  ? 'bg-blue-700 text-white'
-                                  : 'border border-blue-100 bg-blue-50 text-blue-800'
+                                  ? 'bg-blue-600 text-white'
+                                  : 'border border-white/15 bg-white/5 text-slate-300'
                               }`}
                             >
                               {phase.months}
@@ -277,23 +292,23 @@ export function TechAndTimeline() {
 
             {/* Right 6 Cols: Sticky Side-by-Side Images Showcase */}
             <div className="lg:sticky lg:top-28 lg:col-span-6">
-              <div className="rounded-3xl border border-blue-200/80 bg-white p-4 shadow-xl shadow-blue-950/5 sm:p-6">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div className="rounded-3xl border border-white/15 bg-white/[0.04] p-4 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-6">
+                <div className="flex items-center justify-between border-b border-white/10 pb-4">
                   <div>
-                    <span className="font-mono text-xs font-bold text-blue-700 uppercase">
+                    <span className="font-mono text-xs font-bold text-orange-400 uppercase">
                       {activePhase.phase} — {activePhase.months}
                     </span>
-                    <h3 className="mt-1 text-xl font-bold text-slate-950">
+                    <h3 className="mt-1 text-xl font-bold text-white">
                       {activePhase.title}
                     </h3>
                   </div>
-                  <span className="rounded-full bg-blue-50 px-3.5 py-1.5 font-mono text-xs font-bold text-blue-800">
+                  <span className="rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 font-mono text-xs font-bold text-blue-300">
                     {activePhase.duration}
                   </span>
                 </div>
 
                 {/* Primary Active Stage Image */}
-                <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
+                <div className="mt-4 overflow-hidden rounded-2xl border border-white/15 bg-[#050914]">
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={activeVisual.src + activePhaseIdx}
@@ -306,7 +321,7 @@ export function TechAndTimeline() {
                       className="aspect-[16/10] w-full object-cover"
                     />
                   </AnimatePresence>
-                  <div className="border-t border-slate-100 bg-white px-4 py-3 text-sm font-medium text-slate-700">
+                  <div className="border-t border-white/10 bg-white/[0.03] px-4 py-3 text-sm font-medium text-slate-200">
                     {activeVisual.caption}
                   </div>
                 </div>
@@ -315,11 +330,11 @@ export function TechAndTimeline() {
                 <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                   <button
                     type="button"
-                    onClick={() => setActivePhaseIdx(3)}
+                    onClick={() => setActivePhaseIdx(2)}
                     className={`overflow-hidden rounded-xl border-2 text-left transition-all ${
                       activePhaseIdx >= 1 && activePhaseIdx <= 4
-                        ? 'border-blue-700 ring-2 ring-blue-700/20'
-                        : 'border-slate-200 opacity-80 hover:opacity-100'
+                        ? 'border-blue-500 ring-2 ring-blue-500/30'
+                        : 'border-white/10 opacity-75 hover:opacity-100'
                     }`}
                   >
                     <img
@@ -327,7 +342,7 @@ export function TechAndTimeline() {
                       alt="Enterprise AI & ERP Platform"
                       className="aspect-[4/3] w-full object-cover"
                     />
-                    <div className="bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-800">
+                    <div className="bg-white/[0.05] px-2.5 py-1.5 text-xs font-semibold text-slate-200">
                       ERP &amp; AI Core
                     </div>
                   </button>
@@ -337,8 +352,8 @@ export function TechAndTimeline() {
                     onClick={() => setActivePhaseIdx(5)}
                     className={`overflow-hidden rounded-xl border-2 text-left transition-all ${
                       activePhaseIdx === 5
-                        ? 'border-blue-700 ring-2 ring-blue-700/20'
-                        : 'border-slate-200 opacity-80 hover:opacity-100'
+                        ? 'border-blue-500 ring-2 ring-blue-500/30'
+                        : 'border-white/10 opacity-75 hover:opacity-100'
                     }`}
                   >
                     <img
@@ -346,7 +361,7 @@ export function TechAndTimeline() {
                       alt="iOS and Android Enterprise Mobile Suite"
                       className="aspect-[4/3] w-full object-cover"
                     />
-                    <div className="bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-800">
+                    <div className="bg-white/[0.05] px-2.5 py-1.5 text-xs font-semibold text-slate-200">
                       Mobile Apps
                     </div>
                   </button>
@@ -356,8 +371,8 @@ export function TechAndTimeline() {
                     onClick={() => setActivePhaseIdx(6)}
                     className={`overflow-hidden rounded-xl border-2 text-left transition-all ${
                       activePhaseIdx === 6
-                        ? 'border-blue-700 ring-2 ring-blue-700/20'
-                        : 'border-slate-200 opacity-80 hover:opacity-100'
+                        ? 'border-blue-500 ring-2 ring-blue-500/30'
+                        : 'border-white/10 opacity-75 hover:opacity-100'
                     }`}
                   >
                     <img
@@ -365,7 +380,7 @@ export function TechAndTimeline() {
                       alt="Cybersecurity & Automated QA Testing"
                       className="aspect-[4/3] w-full object-cover"
                     />
-                    <div className="bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-800">
+                    <div className="bg-white/[0.05] px-2.5 py-1.5 text-xs font-semibold text-slate-200">
                       Security &amp; QA
                     </div>
                   </button>
@@ -375,8 +390,8 @@ export function TechAndTimeline() {
                     onClick={() => setActivePhaseIdx(7)}
                     className={`overflow-hidden rounded-xl border-2 text-left transition-all ${
                       activePhaseIdx === 0 || activePhaseIdx >= 7
-                        ? 'border-blue-700 ring-2 ring-blue-700/20'
-                        : 'border-slate-200 opacity-80 hover:opacity-100'
+                        ? 'border-blue-500 ring-2 ring-blue-500/30'
+                        : 'border-white/10 opacity-75 hover:opacity-100'
                     }`}
                   >
                     <img
@@ -384,7 +399,7 @@ export function TechAndTimeline() {
                       alt="US Pilot & Launch Team"
                       className="aspect-[4/3] w-full object-cover"
                     />
-                    <div className="bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-800">
+                    <div className="bg-white/[0.05] px-2.5 py-1.5 text-xs font-semibold text-slate-200">
                       US Launch
                     </div>
                   </button>

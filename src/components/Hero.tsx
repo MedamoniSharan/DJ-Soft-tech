@@ -51,24 +51,29 @@ const METRICS = [
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-white pt-14 pb-20 lg:pt-20 lg:pb-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Bold Editorial Header with BlurText Reveal */}
+    <section className="relative overflow-hidden border-b border-white/10 bg-[#050914] pt-14 pb-20 lg:pt-20 lg:pb-28">
+      {/* Linear / Raycast Ambient Mesh Glows */}
+      <div className="bg-subtle-grid pointer-events-none absolute inset-0 opacity-30 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]" />
+      <div className="pointer-events-none absolute -top-24 left-1/4 h-[28rem] w-[36rem] rounded-full bg-blue-600/20 blur-[120px]" />
+      <div className="pointer-events-none absolute top-28 right-1/5 h-[22rem] w-[28rem] rounded-full bg-orange-500/12 blur-[120px]" />
+
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+        {/* Editorial Header with BlurText Reveal */}
         <div className="grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
-              className="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-sm font-medium text-slate-700"
+              className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.05] px-4 py-1.5 text-sm font-medium text-blue-200 backdrop-blur-md"
             >
-              <span className="h-2 w-2 rounded-full bg-[#0F3D91]" />
+              <span className="h-2 w-2 rounded-full bg-orange-400 shadow-[0_0_10px_#fb923c]" />
               <span>USA Enterprise Digital Transformation — 2026</span>
             </motion.div>
 
-            <h1 className="mt-6 text-4xl font-bold tracking-[-0.03em] text-slate-950 sm:text-6xl lg:text-[4.25rem] lg:leading-[1.04]">
+            <h1 className="mt-6 text-4xl font-bold tracking-[-0.03em] text-white sm:text-6xl lg:text-[4.25rem] lg:leading-[1.04]">
               <BlurText text="We engineer" />{' '}
-              <span className="text-[#0F3D91]">
+              <span className="bg-gradient-to-r from-blue-400 via-sky-300 to-orange-400 bg-clip-text text-transparent">
                 <BlurText text="AI-powered" delay={0.12} />
               </span>{' '}
               <BlurText text="enterprise platforms." delay={0.22} />
@@ -81,23 +86,23 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5"
           >
-            <p className="text-base leading-relaxed text-slate-600 sm:text-lg">
+            <p className="text-base leading-relaxed text-slate-300 sm:text-lg">
               DJ Soft Tech Private Limited builds unified ERP, applied AI, CRM, and cloud-native
               systems engineered for US regulatory standards.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3.5">
               <a
                 href="#platform"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-slate-950 py-3 pr-3 pl-6 text-base font-semibold text-white transition-all hover:bg-[#0F3D91]"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 py-3 pr-3 pl-6 text-base font-semibold text-white shadow-lg shadow-blue-600/30 transition-all hover:from-blue-500 hover:to-indigo-500"
               >
                 <span>Explore Solutions</span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-slate-950 transition-transform group-hover:rotate-45">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-blue-700 transition-transform group-hover:rotate-45">
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
               </a>
               <a
                 href="#financials"
-                className="inline-flex items-center rounded-full border border-slate-200 bg-white px-6 py-3.5 text-base font-semibold text-slate-800 transition-colors hover:border-slate-300 hover:bg-slate-50"
+                className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.05] px-6 py-3.5 text-base font-semibold text-white backdrop-blur-md transition-colors hover:border-orange-400/50 hover:bg-white/[0.1]"
               >
                 ₹40 Cr Plan
               </a>
@@ -105,10 +110,10 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* Parallax Product Showcase Frame */}
+        {/* Glassmorphic Parallax Product Showcase Frame */}
         <ParallaxFrame className="mt-14" yOffset={28}>
-          <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-[#070D1D] p-3 shadow-2xl shadow-slate-950/15 sm:p-5">
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-white">
+          <div className="relative rounded-3xl border border-white/15 bg-gradient-to-b from-white/[0.08] to-white/[0.02] p-3 shadow-2xl shadow-blue-950/60 backdrop-blur-xl sm:p-5">
+            <div className="overflow-hidden rounded-2xl border border-white/15 bg-white">
               <img
                 src="/images/hero-platform.jpg"
                 alt="DJ Soft Tech Enterprise AI and ERP Management Platform Interface"
@@ -118,38 +123,44 @@ export function Hero() {
           </div>
         </ParallaxFrame>
 
-        {/* Credibility & Metrics Strip with Scroll-Triggered Animated Numbers */}
+        {/* Credibility & Metrics Strip with Glassmorphic Spotlight Cards */}
         <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {METRICS.map((item) => (
+          {METRICS.map((item, idx) => (
             <SpotlightCard
               key={item.id}
-              spotlightColor="rgba(15, 61, 145, 0.1)"
-              className="rounded-2xl border border-slate-200/90 bg-white p-6 transition-colors hover:border-slate-300"
+              spotlightColor={
+                idx % 2 === 0 ? 'rgba(59, 130, 246, 0.2)' : 'rgba(249, 115, 22, 0.16)'
+              }
+              className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md transition-colors hover:border-white/25"
             >
-              <div className="font-mono text-3xl font-bold tracking-tight text-slate-950 tabular-nums sm:text-4xl">
+              <div
+                className={`font-mono text-3xl font-bold tracking-tight tabular-nums sm:text-4xl ${
+                  idx % 2 === 0 ? 'text-blue-400' : 'text-orange-400'
+                }`}
+              >
                 {item.render()}
               </div>
-              <div className="mt-2 text-sm font-semibold text-slate-800 sm:text-base">
+              <div className="mt-2 text-sm font-semibold text-white sm:text-base">
                 {item.label}
               </div>
-              <div className="mt-0.5 text-xs font-medium text-slate-500 sm:text-sm">
+              <div className="mt-0.5 text-xs font-medium text-slate-400 sm:text-sm">
                 {item.sub}
               </div>
             </SpotlightCard>
           ))}
         </div>
 
-        {/* Compliance Strip */}
-        <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-blue-100 bg-blue-50/50 px-6 py-5 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-2.5 text-sm font-semibold tracking-wider text-blue-900 uppercase">
-            <ShieldCheck className="h-5 w-5 text-blue-700" />
+        {/* Glassmorphic Compliance Strip */}
+        <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-5 backdrop-blur-md md:flex-row md:items-center md:justify-between">
+          <div className="flex items-center gap-2.5 text-sm font-semibold tracking-wider text-blue-300 uppercase">
+            <ShieldCheck className="h-5 w-5 text-orange-400" />
             <span>US Market Compliance Readiness</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {COMPLIANCE_ITEMS.map((item) => (
               <div key={item.code} className="flex items-center gap-2">
-                <span className="font-mono text-sm font-bold text-slate-950">{item.code}</span>
-                <span className="hidden text-sm text-slate-600 sm:inline">— {item.title}</span>
+                <span className="font-mono text-sm font-bold text-white">{item.code}</span>
+                <span className="hidden text-sm text-slate-400 sm:inline">— {item.title}</span>
               </div>
             ))}
           </div>
