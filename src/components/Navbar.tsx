@@ -15,44 +15,47 @@ export function Navbar() {
 
   return (
     <header className="sticky top-3 z-50 px-4 sm:px-6">
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between rounded-full border border-white/15 bg-[#070C1B]/80 px-4 shadow-2xl shadow-black/50 backdrop-blur-2xl sm:px-6">
-        <a href="#" className="flex items-center gap-3.5 focus:outline-none">
-          <div className="rounded-full bg-white/95 p-1 shadow-md shadow-blue-950/40 ring-1 ring-white/20">
-            <img
-              src="/images/logo-badge.jpg"
-              alt="DJ Soft Tech Private Limited"
-              className="h-12 w-auto rounded-full object-contain sm:h-13"
-            />
-          </div>
+      <div className="mx-auto grid h-20 max-w-6xl grid-cols-[1fr_auto_1fr] items-center rounded-full border border-[#E2E8F0] bg-white/90 px-4 shadow-lg shadow-slate-900/5 backdrop-blur-xl sm:px-6">
+        {/* Left: Navigation Links */}
+        <div className="flex items-center justify-start">
+          <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Main navigation">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="rounded-full px-3 py-2 text-sm font-medium text-[#334155] transition-all hover:bg-[#F8FAFC] hover:text-[#0369A1]"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+
+        {/* Center: Dead-Center DJ Soft Tech Logo */}
+        <a href="#" className="flex items-center justify-center gap-3 focus:outline-none">
+          <img
+            src="/images/logo-badge.jpg"
+            alt="DJ Soft Tech Private Limited"
+            className="h-13 w-auto rounded-lg object-contain sm:h-14"
+          />
           <div className="hidden sm:block">
-            <span className="block text-base font-bold tracking-tight text-white">
+            <span className="block text-base font-bold tracking-tight text-[#0F172A]">
               DJ SOFT TECH
             </span>
-            <span className="block text-[11px] font-semibold tracking-widest text-orange-400 uppercase">
+            <span className="block text-[11px] font-semibold tracking-widest text-[#0369A1] uppercase">
               Private Limited
             </span>
           </div>
         </a>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="rounded-full px-4 py-2 text-sm font-medium text-slate-300 transition-all hover:bg-white/[0.08] hover:text-white"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-3">
+        {/* Right: CTA Button + Mobile Menu Toggle */}
+        <div className="flex items-center justify-end gap-3">
           <a
             href="#contact"
-            className="group hidden items-center gap-2.5 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 py-2 pr-2 pl-5 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition-all hover:from-blue-500 hover:to-indigo-500 sm:inline-flex"
+            className="group hidden min-h-[44px] items-center gap-2.5 rounded-full bg-[#0F172A] py-2 pr-2 pl-5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#0369A1] sm:inline-flex"
           >
             <span>Let&apos;s Talk</span>
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-blue-700 transition-transform group-hover:rotate-45">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0F172A] transition-transform group-hover:rotate-45">
               <ArrowUpRight className="h-4 w-4" />
             </span>
           </a>
@@ -60,7 +63,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-slate-200 hover:bg-white/10 md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E2E8F0] text-[#0F172A] hover:bg-[#F8FAFC] lg:hidden"
             aria-label="Toggle navigation menu"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -75,7 +78,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="mx-auto mt-2 max-w-6xl overflow-hidden rounded-3xl border border-white/15 bg-[#070D1D]/95 p-4 shadow-2xl backdrop-blur-2xl md:hidden"
+            className="mx-auto mt-2 max-w-6xl overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white/95 p-4 shadow-xl backdrop-blur-xl lg:hidden"
           >
             <div className="flex flex-col space-y-1">
               {NAV_LINKS.map((link) => (
@@ -83,7 +86,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-2xl px-4 py-3 text-base font-medium text-slate-200 hover:bg-white/10 hover:text-white"
+                  className="rounded-2xl px-4 py-3 text-base font-medium text-[#334155] hover:bg-[#F8FAFC] hover:text-[#0369A1]"
                 >
                   {link.label}
                 </a>
@@ -91,7 +94,7 @@ export function Navbar() {
               <a
                 href="#contact"
                 onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-3 text-base font-semibold text-white"
+                className="mt-2 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#0F172A] px-5 py-3 text-base font-semibold text-white hover:bg-[#0369A1]"
               >
                 Let&apos;s Talk
                 <ArrowUpRight className="h-4 w-4" />

@@ -3,10 +3,12 @@ import {
   animate,
   motion,
   useInView,
+  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from 'framer-motion';
+import { Pause, Play } from 'lucide-react';
 
 /**
  * Top scroll-progress indicator powered by Framer Motion useScroll + useSpring
@@ -172,7 +174,7 @@ export function AnimatedCounter({
 }
 
 /**
- * Infinite smooth horizontal marquee with soft edge fade
+ * Infinite smooth horizontal marquee with soft edge fade, pause on hover/focus, and accessible pause/play control
  */
 export function Marquee({
   children,
@@ -185,24 +187,56 @@ export function Marquee({
   reverse?: boolean;
   className?: string;
 }) {
+  const prefersReduced = useReducedMotion();
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+
+  const isPaused = Boolean(prefersReduced) || paused || hovered;
+
   return (
-    <div
-      className={`group relative flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] ${className}`}
-    >
-      <motion.div
-        animate={{ x: reverse ? ['-50%', '0%'] : ['0%', '-50%'] }}
-        transition={{
-          duration: speedSeconds,
-          repeat: Infinity,
-          ease: 'linear',
-        }}
-        className="flex shrink-0 items-center gap-4 group-hover:[animation-play-state:paused]"
+    <div className={`relative ${className}`}>
+      <div
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={() => setHovered(true)}
+        onBlur={() => setHovered(false)}
+        className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
       >
-        <div className="flex shrink-0 items-center gap-4">{children}</div>
-        <div className="flex shrink-0 items-center gap-4" aria-hidden="true">
-          {children}
+        {isPaused ? (
+          <div className="flex flex-wrap items-center justify-center gap-3 px-4 py-1">
+            {children}
+          </div>
+        ) : (
+          <motion.div
+            animate={{ x: reverse ? ['-50%', '0%'] : ['0%', '-50%'] }}
+            transition={{
+              duration: speedSeconds,
+              repeat: Infinity,
+              ease: 'linear',
+            }}
+            className="flex shrink-0 items-center gap-4"
+          >
+            <div className="flex shrink-0 items-center gap-4">{children}</div>
+            <div className="flex shrink-0 items-center gap-4" aria-hidden="true">
+              {children}
+            </div>
+          </motion.div>
+        )}
+      </div>
+
+      {!prefersReduced && (
+        <div className="mt-3 flex justify-end px-4">
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            aria-label={paused ? 'Play technology marquee' : 'Pause technology marquee'}
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1 text-xs font-semibold text-[#334155] transition-colors hover:border-[#0369A1] hover:text-[#0369A1]"
+          >
+            {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+            <span>{paused ? 'Resume' : 'Pause'}</span>
+          </button>
         </div>
-      </motion.div>
+      )}
     </div>
   );
 }

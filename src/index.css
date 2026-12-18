@@ -13,22 +13,32 @@
   }
 
   body {
-    background-color: #050914;
-    color: #f8fafc;
+    background-color: #f8fafc;
+    color: #020617;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
+  button,
+  a,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid #0369a1;
+    outline-offset: 2px;
+  }
 }
 
-/* Subtle architectural dot grid for dark midnight hero background */
+/* Subtle architectural dot grid for light enterprise canvas */
 .bg-subtle-grid {
-  background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
-/* Subtle matte film-grain texture for modern Linear/Apple dark depth */
 .bg-noise {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  background-image: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
